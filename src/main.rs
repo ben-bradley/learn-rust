@@ -1,19 +1,23 @@
 mod error;
 mod handlers;
 mod models;
+mod state;
 
 use axum::{
     Router,
     routing::{get, post},
 };
-use handlers::users;
+use handlers::users::{create_user, get_user, list_users};
 
 #[tokio::main]
 async fn main() {
+    let store = state::new_user_store();
+
     let app = Router::new()
         .route("/", get(|| async { "Hello, World!\n" }))
-        .route("/users/{id}", get(users::get_user))
-        .route("/users", post(users::create_user));
+        .route("/users", post(create_user).get(list_users))
+        .route("/users/{id}", get(get_user))
+        .with_state(store);
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
         .await

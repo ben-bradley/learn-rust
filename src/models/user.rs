@@ -6,7 +6,7 @@ pub struct CreateUserRequest {
     pub email: String,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Clone)]
 pub struct User {
     pub id: u32,
     pub name: String,
