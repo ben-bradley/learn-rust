@@ -17,7 +17,7 @@ async fn main() -> Result<(), Error> {
     let app = Router::new()
         .route(
             "/",
-            get(|| async { "Hello, World! I know where you sleep!\n" }),
+            get(|| async { "Hello, World! I know where you sleep! But you can trust me ;)\n" }),
         )
         .route("/users", post(create_user).get(list_users))
         .route("/users/{id}", get(get_user))
